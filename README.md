@@ -10,8 +10,9 @@ Un paquet est un fichier JSON, sans code. Il apporte :
 
 ## Confiance
 
-- La box télécharge `index.json` et `index.json.sig`. Elle vérifie la signature (ECDSA P-256, SHA-256) avec la clé publique LiXee de son firmware.
+- La box télécharge `catalog.json`, un seul fichier qui contient l'index et sa signature (ECDSA P-256, SHA-256). Elle vérifie la signature avec la clé publique LiXee de son firmware. Un seul fichier, pour que l'index et la signature ne se désaccordent jamais dans le cache de GitHub.
 - L'index donne le SHA-256 de chaque paquet. Un paquet téléchargé dont l'empreinte diffère est refusé.
+- Les paquets publiés sont figés dans `dist/<id>-<version>.json` : une nouvelle version a une nouvelle adresse. Ne jamais modifier une version publiée ; le script refuse de la réécrire.
 - Un paquet installé depuis un fichier n'est pas vérifié : la box l'affiche comme tel et montre ses permissions avant l'installation.
 - Un service Internet ne peut joindre que les hôtes déclarés dans `permissions.internet`, en HTTPS, avec vérification des certificats.
 
@@ -51,6 +52,6 @@ Un paquet est un fichier JSON, sans code. Il apporte :
    ```
    python tools/build_index.py --key <chemin>/lixee_packages_private.pem
    ```
-3. Commiter `packages/`, `index.json` et `index.json.sig`.
+3. Commiter `packages/`, `dist/` et `catalog.json`.
 
 Les paquets de la communauté arrivent par pull request (sans index). LiXee relit, signe l'index et publie.
