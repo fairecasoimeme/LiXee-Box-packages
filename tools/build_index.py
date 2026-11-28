@@ -69,7 +69,8 @@ def main():
     if bad:
         sys.exit("Index non ecrit : corriger les paquets ci-dessus")
     idx = ROOT / "index.json"
-    idx.write_text(json.dumps({"format": 1, "packages": entries}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # Octets exacts (LF) : ce qui est signe doit etre ce que GitHub sert (.gitattributes : -text)
+    idx.write_bytes((json.dumps({"format": 1, "packages": entries}, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     subprocess.run(["openssl", "dgst", "-sha256", "-sign", a.key, "-out", str(ROOT / "index.json.sig"), str(idx)], check=True)
     print("index.json et index.json.sig ecrits (%d paquets)" % len(entries))
 
