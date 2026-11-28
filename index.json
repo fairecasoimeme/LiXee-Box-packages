@@ -1,0 +1,70 @@
+{
+ "format": 1,
+ "packages": [
+  {
+   "id": "freebox",
+   "name": "Freebox",
+   "version": "1.0.0",
+   "author": "LiXee",
+   "category": "box",
+   "icon": "router",
+   "description": "Débits, WiFi et redémarrage de la Freebox, présence des téléphones sur le réseau. Accès à valider sur l'écran de la Freebox.",
+   "minFirmware": "3.4",
+   "page": "#freebox",
+   "requires": {
+    "modules": [
+     "ip"
+    ],
+    "driver": "freebox"
+   },
+   "permissions": {
+    "lan": true,
+    "internet": [],
+    "control": true
+   },
+   "settings": [],
+   "file": "packages/freebox.json",
+   "sha256": "d0f403c27747f955da53538c5a0661c21703a90dce6e89782bf1cf49d927a0a6",
+   "size": 4753
+  },
+  {
+   "id": "meteo",
+   "name": "Météo",
+   "version": "1.0.0",
+   "author": "LiXee",
+   "category": "web",
+   "icon": "cloud",
+   "description": "Température, humidité, vent, pluie, ensoleillement et prévisions du lendemain (Open-Meteo, sans compte). Utilisable dans les règles, l'historique, MQTT et Matter.",
+   "minFirmware": "3.4",
+   "requires": {
+    "modules": [
+     "ip"
+    ]
+   },
+   "permissions": {
+    "internet": [
+     "api.open-meteo.com"
+    ],
+    "lan": false,
+    "control": false
+   },
+   "settings": [
+    {
+     "key": "lat",
+     "label": "Latitude",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "lon",
+     "label": "Longitude",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "file": "packages/meteo.json",
+   "sha256": "4e4a8f8f10621d7672ae13d5941e9e760119f5d19f97af5996bcf078f711d01d",
+   "size": 4297
+  }
+ ]
+}
