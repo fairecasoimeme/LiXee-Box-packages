@@ -25,10 +25,24 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = ("id", "name", "version", "author", "category", "icon", "description", "minFirmware", "page",
         "requires", "permissions", "settings")
+
+
+LOCAL_SUFFIXES = (".local", ".lan", ".home", ".box", ".internal", ".localdomain", ".home.arpa",
+                  ".localhost", ".intranet", ".corp", ".private")
+
+
+def public_host(h):
+    """Meme regle que la box (packages.cpp, public_host) : ni IP, ni nom sans point, ni domaine local."""
+    if not re.fullmatch(r"[A-Za-z0-9.-]+", h) or "." not in h or h.startswith((".", "-")) or h.endswith("."):
+        return False
+    if re.fullmatch(r"[0-9.]+", h):
+        return False
+    return not h.lower().endswith(LOCAL_SUFFIXES)
 
 
 def check(p, path):
@@ -42,14 +56,22 @@ def check(p, path):
     for k in ("name", "author", "description"):
         if not isinstance(p.get(k), str) or not p[k]:
             errs.append(k + " manquant")
-    hosts = set(p.get("permissions", {}).get("internet", []))
+    perm = p.get("permissions", {})
+    hosts = set(perm.get("internet", []))
+    for h in hosts:
+        if not public_host(h):
+            errs.append("permissions.internet : %s n'est pas un nom d'hote public (IP, nom local...)" % h)
     for key, m in (p.get("models") or {}).items():
-        h = (m[0] if isinstance(m, list) else m).get("http", {})
+        md = m[0] if isinstance(m, list) else m
+        h = md.get("http", {})
         base = h.get("base")
         if base:
             host = re.sub(r"^https://", "", base).split("/")[0].split(":")[0]
             if not base.startswith("https://") or host not in hosts:
                 errs.append("%s : %s absent de permissions.internet (HTTPS attendu)" % (key, base))
+        controls = bool(md.get("action")) or any("set" in s for s in md.get("status", []))
+        if controls and perm.get("control") is not True:
+            errs.append("%s : actions ou ecritures sans permissions.control" % key)
         for u in h.get("poll", []):
             if len(u) >= 320:
                 errs.append("%s : URL de releve trop longue (319 au plus)" % key)
@@ -87,7 +109,15 @@ def main():
         print("%-12s %-8s %6d octets" % (p["id"], p["version"], len(raw)))
     if bad:
         sys.exit("Catalogue non ecrit : corriger les paquets ci-dessus")
-    index = json.dumps({"format": 2, "packages": entries}, ensure_ascii=False, indent=1)
+    # Numero croissant a chaque publication : la box refuse un index plus
+    # ancien que le dernier accepte (rejeu d'un ancien catalogue signe)
+    seq = int(time.time())
+    try:
+        prev = json.loads(json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["index"]).get("seq", 0)
+        seq = max(seq, int(prev) + 1)
+    except (OSError, ValueError, KeyError):
+        pass
+    index = json.dumps({"format": 2, "seq": seq, "packages": entries}, ensure_ascii=False, indent=1)
     with tempfile.TemporaryDirectory() as td:
         src = pathlib.Path(td) / "index"
         src.write_bytes(index.encode("utf-8"))
@@ -98,7 +128,7 @@ def main():
     (ROOT / "catalog.json").write_bytes((json.dumps(cat, ensure_ascii=False) + "\n").encode("utf-8"))
     for old in ("index.json", "index.json.sig"):
         (ROOT / old).unlink(missing_ok=True)
-    print("catalog.json ecrit (%d paquets)" % len(entries))
+    print("catalog.json ecrit (%d paquets, seq %d)" % (len(entries), seq))
 
 
 if __name__ == "__main__":

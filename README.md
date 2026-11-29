@@ -13,8 +13,13 @@ Un paquet est un fichier JSON, sans code. Il apporte :
 - La box télécharge `catalog.json`, un seul fichier qui contient l'index et sa signature (ECDSA P-256, SHA-256). Elle vérifie la signature avec la clé publique LiXee de son firmware. Un seul fichier, pour que l'index et la signature ne se désaccordent jamais dans le cache de GitHub.
 - L'index donne le SHA-256 de chaque paquet. Un paquet téléchargé dont l'empreinte diffère est refusé.
 - Les paquets publiés sont figés dans `dist/<id>-<version>.json` : une nouvelle version a une nouvelle adresse. Ne jamais modifier une version publiée ; le script refuse de la réécrire.
-- Un paquet installé depuis un fichier n'est pas vérifié : la box l'affiche comme tel et montre ses permissions avant l'installation.
-- Un service Internet ne peut joindre que les hôtes déclarés dans `permissions.internet`, en HTTPS, avec vérification des certificats.
+- L'index porte un numéro `seq`, croissant à chaque publication (le script le calcule). La box retient le plus grand numéro accepté et refuse un index plus ancien : un ancien catalogue signé ne peut pas être resservi. Elle refuse aussi d'installer une version plus ancienne que celle en place.
+- Le firmware connaît deux clés publiques : la clé courante et une clé de secours gardée hors ligne, pour changer de clé sans mise à jour du firmware.
+- Un paquet installé depuis un fichier n'est pas vérifié : la box l'affiche comme tel et montre ses permissions avant l'installation. Il ne peut pas remplacer un paquet vérifié du même nom (il faut d'abord le désinstaller).
+- Un secret enregistré n'est repris par une nouvelle version que si ses destinations (`permissions.internet`, `lan`) sont les mêmes ; sinon il faut le saisir de nouveau.
+- Un service Internet ne peut joindre que les hôtes déclarés dans `permissions.internet`, en HTTPS, avec vérification des certificats. Ces hôtes doivent être des noms publics : ni adresse IP, ni nom sans point, ni domaine local (`.local`, `.lan`, `.home`, `.box`...).
+- Un modèle qui commande des appareils (`action`, mesure modifiable `set`) exige `permissions.control`.
+- Les réglages ne peuvent pas contenir de caractères de contrôle (retour à la ligne...).
 
 ## Format
 
