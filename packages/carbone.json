@@ -1,0 +1,31 @@
+{
+ "id": "carbone",
+ "name": "Intensité carbone",
+ "version": "1.0.0",
+ "author": "LiXee",
+ "category": "web",
+ "icon": "bolt",
+ "description": "Intensité carbone de l'électricité en France (gCO2/kWh), d'après les données éCO2mix de RTE, sans compte. Utilisable dans les règles, l'historique, MQTT et Matter (Electrical Grid Conditions).",
+ "minFirmware": "3.4",
+ "requires": { "modules": ["ip"] },
+ "permissions": { "internet": ["odre.opendatasoft.com"], "lan": false, "control": false },
+ "devices": [ { "model": "Carbone", "alias": "Intensité carbone" } ],
+ "models": {
+  "Carbone": [
+   {
+    "http": {
+     "label": "Intensité carbone (RTE)",
+     "vendor": "RTE",
+     "base": "https://odre.opendatasoft.com",
+     "interval": 900,
+     "poll": ["/api/explore/v2.1/catalog/datasets/eco2mix-national-tr/records?select=date_heure,taux_co2&where=taux_co2%20is%20not%20null&order_by=date_heure%20desc&limit=1"]
+    },
+    "status": [
+     { "name": "Intensite carbone", "cluster": "00A0", "attribut": 1, "json": "results[0].taux_co2", "unit": "gCO2/kWh",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "molecule-co2" }
+    ],
+    "action": []
+   }
+  ]
+ }
+}
