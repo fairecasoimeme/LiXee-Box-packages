@@ -28,7 +28,7 @@ Un paquet est un fichier JSON, sans code. Il apporte :
   "id": "meteo",                       // minuscules, chiffres, tirets ; fichier packages/<id>.json
   "name": "Météo", "version": "1.0.0", "author": "LiXee",
   "category": "web",                   // web | box | device
-  "icon": "cloud",                     // cloud | router | bolt | sun | plug | box
+  "icon": "cloud-sun",                 // cloud-sun | wind | tree | stoplights | router | cloud | bolt | sun | plug | box
   "description": "...",
   "minFirmware": "3.4",
   "requires": { "modules": ["ip"], "driver": null },
@@ -51,6 +51,7 @@ Un paquet est un fichier JSON, sans code. Il apporte :
 - **Quota :** un service à clé (`auth.token`, comme EcoWatt) ou déclaré `"quota": true` dans son bloc `http` n'est jamais relevé plus souvent que son intervalle (600 s ou plus), même après un redémarrage ou une réinstallation. Les autres services (données ouvertes) sont relevés dès l'installation et à chaque démarrage.
 - **Intensité carbone en Matter :** une mesure `"cluster": "00A0", "attribut": 1` en gCO2/kWh est publiée dans le cluster Electrical Grid Conditions (firmware 3.4 et suivants).
 - **Qualité de l'air en Matter :** des mesures en μg/m³ sur `042A` (PM2.5), `042D` (PM10), `0413` (NO2) ou `0415` (ozone), attribut 0, créent un capteur de qualité de l'air Matter. Son niveau vient d'une mesure `"cluster": "005B", "attribut": 0` : avec `"unit": "EAQI"`, c'est l'indice européen (0 à 100 et plus), sinon le niveau Matter (1 bon à 6 extrêmement mauvais). Sans cette mesure, le niveau est le pire des sous-indices européens des polluants. Écrire l'unité avec le μ grec (`μg/m³`), celle de Home Assistant.
+- **Icône :** celle de la page Modules, reprise par les appareils créés par le paquet (fiches et listes d'appareils). Une icône inconnue du firmware s'affiche comme `box`.
 - **Limites :** 8 modèles par paquet, 16 mesures et 8 actions par modèle, URL de relevé de 319 caractères, paquet de 48 Ko.
 
 ## Publier une version

@@ -1,10 +1,10 @@
 {
  "id": "air",
  "name": "Qualité de l'air",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": "LiXee",
  "category": "web",
- "icon": "cloud",
+ "icon": "wind",
  "description": "Particules fines PM2.5 et PM10, dioxyde d'azote, ozone, indice européen et pollens (aulne, bouleau, graminées, armoise, olivier, ambroisie) d'après Open-Meteo et Copernicus, sans compte. Pollens en Europe et en saison seulement. Utilisable dans les règles, l'historique, MQTT et Matter (capteur de qualité de l'air).",
  "minFirmware": "3.4",
  "requires": { "modules": ["ip"] },

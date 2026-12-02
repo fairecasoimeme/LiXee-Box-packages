@@ -1,0 +1,43 @@
+{
+ "id": "ecowatt",
+ "name": "EcoWatt",
+ "version": "1.0.1",
+ "author": "LiXee",
+ "category": "web",
+ "icon": "stoplights",
+ "description": "Signal EcoWatt de RTE : tension du réseau électrique (1 vert, 2 orange, 3 rouge ; 0 vert avec production décarbonée) pour l'heure en cours, aujourd'hui et les 3 jours suivants. Utilisable dans les règles (décaler le chauffe-eau, baisser le chauffage en heure rouge) et MQTT. Demande un compte gratuit sur data.rte-france.com : créer une application, l'abonner à l'API Ecowatt (v5), puis copier sa clé « en base 64 ».",
+ "minFirmware": "3.4",
+ "requires": { "modules": ["ip"] },
+ "permissions": { "internet": ["digital.iservices.rte-france.com"], "lan": false, "control": false },
+ "settings": [
+  { "key": "cle", "label": "Clé de l'application RTE (en base 64)", "type": "secret", "required": true }
+ ],
+ "devices": [ { "model": "EcoWatt", "alias": "EcoWatt" } ],
+ "models": {
+  "EcoWatt": [
+   {
+    "http": {
+     "label": "EcoWatt (RTE)",
+     "vendor": "RTE",
+     "base": "https://digital.iservices.rte-france.com",
+     "interval": 900,
+     "auth": { "token": "/token/oauth/", "basic": "{cle}" },
+     "poll": ["/open_api/ecowatt/v5/signals"]
+    },
+    "status": [
+     { "name": "Signal maintenant", "cluster": "FF31", "attribut": 0, "json": "signals[jour={date}].values[pas={hour}].hvalue",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "transmission-tower" },
+     { "name": "Signal du jour", "cluster": "FF31", "attribut": 1, "json": "signals[jour={date}].dvalue",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "transmission-tower" },
+     { "name": "Signal de demain", "cluster": "FF31", "attribut": 2, "json": "signals[jour={date+1}].dvalue",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "transmission-tower" },
+     { "name": "Signal J+2", "cluster": "FF31", "attribut": 3, "json": "signals[jour={date+2}].dvalue",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "transmission-tower" },
+     { "name": "Signal J+3", "cluster": "FF31", "attribut": 4, "json": "signals[jour={date+3}].dvalue",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "transmission-tower" }
+    ],
+    "action": []
+   }
+  ]
+ }
+}

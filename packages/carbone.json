@@ -1,10 +1,10 @@
 {
  "id": "carbone",
  "name": "Intensité carbone",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": "LiXee",
  "category": "web",
- "icon": "bolt",
+ "icon": "tree",
  "description": "Intensité carbone de l'électricité en France (gCO2/kWh), d'après les données éCO2mix de RTE, sans compte. Utilisable dans les règles, l'historique, MQTT et Matter (Electrical Grid Conditions).",
  "minFirmware": "3.4",
  "requires": { "modules": ["ip"] },

@@ -1,10 +1,10 @@
 {
  "id": "ecowatt",
  "name": "EcoWatt",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": "LiXee",
  "category": "web",
- "icon": "bolt",
+ "icon": "stoplights",
  "description": "Signal EcoWatt de RTE : tension du réseau électrique (1 vert, 2 orange, 3 rouge ; 0 vert avec production décarbonée) pour l'heure en cours, aujourd'hui et les 3 jours suivants. Utilisable dans les règles (décaler le chauffe-eau, baisser le chauffage en heure rouge) et MQTT. Demande un compte gratuit sur data.rte-france.com : créer une application, l'abonner à l'API Ecowatt (v5), puis copier sa clé « en base 64 ».",
  "minFirmware": "3.4",
  "requires": { "modules": ["ip"] },

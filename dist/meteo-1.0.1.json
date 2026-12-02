@@ -1,0 +1,57 @@
+{
+ "id": "meteo",
+ "name": "Météo",
+ "version": "1.0.1",
+ "author": "LiXee",
+ "category": "web",
+ "icon": "cloud-sun",
+ "description": "Température, humidité, vent, pluie, ensoleillement et prévisions du lendemain (Open-Meteo, sans compte). Utilisable dans les règles, l'historique, MQTT et Matter.",
+ "minFirmware": "3.4",
+ "requires": { "modules": ["ip"] },
+ "permissions": { "internet": ["api.open-meteo.com"], "lan": false, "control": false },
+ "settings": [
+  { "key": "lat", "label": "Latitude", "type": "number", "required": true },
+  { "key": "lon", "label": "Longitude", "type": "number", "required": true }
+ ],
+ "devices": [ { "model": "Meteo", "alias": "Météo" } ],
+ "models": {
+  "Meteo": [
+   {
+    "http": {
+     "label": "Météo (Open-Meteo)",
+     "vendor": "Open-Meteo",
+     "base": "https://api.open-meteo.com",
+     "interval": 900,
+     "poll": ["/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,shortwave_radiation,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=2"]
+    },
+    "status": [
+     { "name": "Temperature", "cluster": "0402", "attribut": 0, "json": "current.temperature_2m", "scale": 100, "coefficient": 0.01, "unit": "°C",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "temperature", "mqtt_state_class": "measurement", "mqtt_icon": "thermometer" },
+     { "name": "Humidite", "cluster": "0405", "attribut": 0, "json": "current.relative_humidity_2m", "scale": 100, "coefficient": 0.01, "unit": "%",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "humidity", "mqtt_state_class": "measurement", "mqtt_icon": "water-percent" },
+     { "name": "Pression", "cluster": "0403", "attribut": 0, "json": "current.pressure_msl", "unit": "hPa",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "pressure", "mqtt_state_class": "measurement", "mqtt_icon": "gauge" },
+     { "name": "Vent", "cluster": "FF30", "attribut": 0, "json": "current.wind_speed_10m", "scale": 10, "coefficient": 0.1, "unit": "km/h",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "wind_speed", "mqtt_state_class": "measurement", "mqtt_icon": "weather-windy" },
+     { "name": "Pluie", "cluster": "FF30", "attribut": 1, "json": "current.precipitation", "scale": 10, "coefficient": 0.1, "unit": "mm",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "precipitation", "mqtt_state_class": "measurement", "mqtt_icon": "weather-rainy" },
+     { "name": "Nuages", "cluster": "FF30", "attribut": 2, "json": "current.cloud_cover", "unit": "%",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "weather-cloudy" },
+     { "name": "Ensoleillement", "cluster": "FF30", "attribut": 3, "json": "current.shortwave_radiation", "unit": "W/m²",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "irradiance", "mqtt_state_class": "measurement", "mqtt_icon": "weather-sunny" },
+     { "name": "Code meteo (WMO)", "cluster": "FF30", "attribut": 4, "json": "current.weather_code",
+       "type": "numeric", "visible": 0, "mqtt_icon": "weather-partly-cloudy" },
+     { "name": "Max aujourd'hui", "cluster": "FF30", "attribut": 5, "json": "daily.temperature_2m_max[0]", "scale": 100, "coefficient": 0.01, "unit": "°C",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "temperature", "mqtt_icon": "thermometer-high" },
+     { "name": "Min demain", "cluster": "FF30", "attribut": 6, "json": "daily.temperature_2m_min[1]", "scale": 100, "coefficient": 0.01, "unit": "°C",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "temperature", "mqtt_icon": "thermometer-low" },
+     { "name": "Max demain", "cluster": "FF30", "attribut": 7, "json": "daily.temperature_2m_max[1]", "scale": 100, "coefficient": 0.01, "unit": "°C",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "temperature", "mqtt_icon": "thermometer-high" },
+     { "name": "Pluie demain", "cluster": "FF30", "attribut": 8, "json": "daily.precipitation_sum[1]", "scale": 10, "coefficient": 0.1, "unit": "mm",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "precipitation", "mqtt_icon": "weather-pouring" }
+    ],
+    "action": []
+   }
+  ]
+ }
+}
