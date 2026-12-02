@@ -1,0 +1,55 @@
+{
+ "id": "air",
+ "name": "Qualité de l'air",
+ "version": "1.0.0",
+ "author": "LiXee",
+ "category": "web",
+ "icon": "cloud",
+ "description": "Particules fines PM2.5 et PM10, dioxyde d'azote, ozone, indice européen et pollens (aulne, bouleau, graminées, armoise, olivier, ambroisie) d'après Open-Meteo et Copernicus, sans compte. Pollens en Europe et en saison seulement. Utilisable dans les règles, l'historique, MQTT et Matter (capteur de qualité de l'air).",
+ "minFirmware": "3.4",
+ "requires": { "modules": ["ip"] },
+ "permissions": { "internet": ["air-quality-api.open-meteo.com"], "lan": false, "control": false },
+ "settings": [
+  { "key": "lat", "label": "Latitude", "type": "number", "required": true },
+  { "key": "lon", "label": "Longitude", "type": "number", "required": true }
+ ],
+ "devices": [ { "model": "QualiteAir", "alias": "Qualité de l'air" } ],
+ "models": {
+  "QualiteAir": [
+   {
+    "http": {
+     "label": "Qualité de l'air (Open-Meteo)",
+     "vendor": "Open-Meteo",
+     "base": "https://air-quality-api.open-meteo.com",
+     "interval": 3600,
+     "poll": ["/v1/air-quality?latitude={lat}&longitude={lon}&current=pm2_5,pm10,nitrogen_dioxide,ozone,european_aqi,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&timezone=auto"]
+    },
+    "status": [
+     { "name": "PM2.5", "cluster": "042A", "attribut": 0, "json": "current.pm2_5", "scale": 10, "coefficient": 0.1, "unit": "μg/m³",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "pm25", "mqtt_state_class": "measurement", "mqtt_icon": "blur" },
+     { "name": "PM10", "cluster": "042D", "attribut": 0, "json": "current.pm10", "scale": 10, "coefficient": 0.1, "unit": "μg/m³",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "pm10", "mqtt_state_class": "measurement", "mqtt_icon": "blur" },
+     { "name": "Dioxyde d'azote", "cluster": "0413", "attribut": 0, "json": "current.nitrogen_dioxide", "scale": 10, "coefficient": 0.1, "unit": "μg/m³",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "nitrogen_dioxide", "mqtt_state_class": "measurement", "mqtt_icon": "molecule" },
+     { "name": "Ozone", "cluster": "0415", "attribut": 0, "json": "current.ozone", "scale": 10, "coefficient": 0.1, "unit": "μg/m³",
+       "type": "numeric", "visible": 1, "mqtt_device_class": "ozone", "mqtt_state_class": "measurement", "mqtt_icon": "molecule" },
+     { "name": "Indice europeen", "cluster": "005B", "attribut": 0, "json": "current.european_aqi", "unit": "EAQI",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "air-filter" },
+     { "name": "Pollen aulne", "cluster": "FF30", "attribut": 1, "json": "current.alder_pollen", "scale": 10, "coefficient": 0.1, "unit": "grains/m³",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "flower-pollen" },
+     { "name": "Pollen bouleau", "cluster": "FF30", "attribut": 2, "json": "current.birch_pollen", "scale": 10, "coefficient": 0.1, "unit": "grains/m³",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "flower-pollen" },
+     { "name": "Pollen graminees", "cluster": "FF30", "attribut": 3, "json": "current.grass_pollen", "scale": 10, "coefficient": 0.1, "unit": "grains/m³",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "flower-pollen" },
+     { "name": "Pollen armoise", "cluster": "FF30", "attribut": 4, "json": "current.mugwort_pollen", "scale": 10, "coefficient": 0.1, "unit": "grains/m³",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "flower-pollen" },
+     { "name": "Pollen olivier", "cluster": "FF30", "attribut": 5, "json": "current.olive_pollen", "scale": 10, "coefficient": 0.1, "unit": "grains/m³",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "flower-pollen" },
+     { "name": "Pollen ambroisie", "cluster": "FF30", "attribut": 6, "json": "current.ragweed_pollen", "scale": 10, "coefficient": 0.1, "unit": "grains/m³",
+       "type": "numeric", "visible": 1, "mqtt_state_class": "measurement", "mqtt_icon": "flower-pollen" }
+    ],
+    "action": []
+   }
+  ]
+ }
+}
