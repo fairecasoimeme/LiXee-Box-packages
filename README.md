@@ -48,6 +48,8 @@ Un paquet est un fichier JSON, sans code. Il apporte :
 
 - **Variables des URL :** `{clé}` d'un réglage (valeur encodée pour l'URL), `{date}` et `{date+1}` (AAAA-MM-JJ, heure locale).
 - **Valeurs :** mêmes règles que les modèles d'appareils IP du firmware (`json`, `scale`, `coefficient`, `map`, attributs ZCL standard pour être reconnu par Matter et l'énergie). Voir `IP_DEVICES.md` du firmware.
+- **Quota :** un service à clé (`auth.token`, comme EcoWatt) ou déclaré `"quota": true` dans son bloc `http` n'est jamais relevé plus souvent que son intervalle (600 s ou plus), même après un redémarrage ou une réinstallation. Les autres services (données ouvertes) sont relevés dès l'installation et à chaque démarrage.
+- **Intensité carbone en Matter :** une mesure `"cluster": "00A0", "attribut": 1` en gCO2/kWh est publiée dans le cluster Electrical Grid Conditions (firmware 3.4 et suivants).
 - **Limites :** 8 modèles par paquet, 16 mesures et 8 actions par modèle, URL de relevé de 319 caractères, paquet de 48 Ko.
 
 ## Publier une version
