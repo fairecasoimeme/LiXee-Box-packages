@@ -29,7 +29,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = ("id", "name", "version", "author", "category", "icon", "description", "minFirmware", "page",
-        "requires", "permissions", "settings")
+        "requires", "permissions", "settings", "attribution")
 
 
 LOCAL_SUFFIXES = (".local", ".lan", ".home", ".box", ".internal", ".localdomain", ".home.arpa",

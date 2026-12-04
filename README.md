@@ -28,7 +28,7 @@ Un paquet est un fichier JSON, sans code. Il apporte :
   "id": "meteo",                       // minuscules, chiffres, tirets ; fichier packages/<id>.json
   "name": "Météo", "version": "1.0.0", "author": "LiXee",
   "category": "web",                   // web | box | device
-  "icon": "cloud-sun",                 // cloud-sun | wind | tree | stoplights | router | cloud | bolt | sun | plug | box
+  "icon": "cloud-sun",                 // cloud-sun | wind | tree | stoplights | router | cloud | bolt | sun | plug | box | zendure (firmware 3.4 du 04/12 ou plus ; sinon box)
   "description": "...",
   "minFirmware": "3.4",
   "requires": { "modules": ["ip"], "driver": null },
@@ -46,7 +46,9 @@ Un paquet est un fichier JSON, sans code. Il apporte :
 }
 ```
 
-- **Variables des URL :** `{clé}` d'un réglage (valeur encodée pour l'URL), `{date}` et `{date+1}` (AAAA-MM-JJ, heure locale).
+- **Variables des URL :** `{clé}` d'un réglage (valeur encodée pour l'URL), `{date}` et `{date+N}` (AAAA-MM-JJ, heure locale), `{hour}` (0 à 23), `{hh}` et `{hh+N}` (00 à 23 ; firmware du 04/12/2026 ou plus). Les mêmes variables servent dans les chemins JSON (`result.watt_hours_day.{date}`).
+- **`default`** d'une mesure : valeur prise quand le chemin manque dans une réponse lue (firmware du 04/12/2026 ou plus).
+- **`attribution`** : `{"name": "Forecast.Solar", "url": "https://forecast.solar/"}`, lien affiché avec le paquet, quand le service l'exige (firmware du 04/12/2026 ou plus ; ignoré avant).
 - **Valeurs :** mêmes règles que les modèles d'appareils IP du firmware (`json`, `scale`, `coefficient`, `map`, attributs ZCL standard pour être reconnu par Matter et l'énergie). Voir `IP_DEVICES.md` du firmware.
 - **Quota :** un service à clé (`auth.token`, comme EcoWatt) ou déclaré `"quota": true` dans son bloc `http` n'est jamais relevé plus souvent que son intervalle (600 s ou plus), même après un redémarrage ou une réinstallation. Les autres services (données ouvertes) sont relevés dès l'installation et à chaque démarrage.
 - **Intensité carbone en Matter :** une mesure `"cluster": "00A0", "attribut": 1` en gCO2/kWh est publiée dans le cluster Electrical Grid Conditions (firmware 3.4 et suivants).
