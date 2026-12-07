@@ -1,7 +1,7 @@
 {
   "id": "solaire",
   "name": "Prévision solaire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "LiXee",
   "category": "web",
   "icon": "sun",
@@ -79,6 +79,7 @@
             "unit": "kWh",
             "type": "numeric",
             "visible": 1,
+            "matter": 0,
             "mqtt_device_class": "energy",
             "mqtt_icon": "solar-power"
           },
@@ -91,6 +92,7 @@
             "unit": "kWh",
             "type": "numeric",
             "visible": 1,
+            "matter": 0,
             "mqtt_device_class": "energy",
             "mqtt_icon": "solar-power-variant"
           },
@@ -103,6 +105,7 @@
             "unit": "W",
             "type": "numeric",
             "visible": 1,
+            "matter": 0,
             "mqtt_device_class": "power",
             "mqtt_state_class": "measurement",
             "mqtt_icon": "solar-power"

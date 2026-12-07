@@ -1,0 +1,122 @@
+{
+  "id": "solaire",
+  "name": "Prévision solaire",
+  "version": "1.0.1",
+  "author": "LiXee",
+  "category": "web",
+  "icon": "sun",
+  "description": "Production attendue de vos panneaux aujourd'hui et demain, et puissance prévue pour l'heure en cours, gratuit et sans compte. Utilisable dans les règles (lancer un appareil un jour ensoleillé, décaler la chauffe), l'historique, MQTT et les assistants IA. Un seul pan de toit ; prévision relue toutes les heures.",
+  "minFirmware": "3.4",
+  "requires": {
+    "modules": [
+      "ip"
+    ]
+  },
+  "permissions": {
+    "internet": [
+      "api.forecast.solar"
+    ],
+    "lan": false,
+    "control": false
+  },
+  "settings": [
+    {
+      "key": "lat",
+      "label": "Latitude",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "lon",
+      "label": "Longitude",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "inclinaison",
+      "label": "Inclinaison des panneaux en degrés (0 à plat, 90 vertical)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "orientation",
+      "label": "Orientation en degrés (0 sud, -90 est, 90 ouest, 180 nord)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "kwc",
+      "label": "Puissance crête en kWc",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "devices": [
+    {
+      "model": "PrevisionSolaire",
+      "alias": "Prévision solaire"
+    }
+  ],
+  "models": {
+    "PrevisionSolaire": [
+      {
+        "http": {
+          "label": "Prévision solaire (Forecast.Solar)",
+          "vendor": "Forecast.Solar",
+          "base": "https://api.forecast.solar",
+          "interval": 3600,
+          "poll": [
+            "/estimate/{lat}/{lon}/{inclinaison}/{orientation}/{kwc}"
+          ]
+        },
+        "status": [
+          {
+            "name": "Production prevue aujourd'hui",
+            "cluster": "FF10",
+            "attribut": 0,
+            "json": "result.watt_hours_day.{date}",
+            "coefficient": 0.001,
+            "unit": "kWh",
+            "type": "numeric",
+            "visible": 1,
+            "matter": 0,
+            "mqtt_device_class": "energy",
+            "mqtt_icon": "solar-power"
+          },
+          {
+            "name": "Production prevue demain",
+            "cluster": "FF10",
+            "attribut": 1,
+            "json": "result.watt_hours_day.{date+1}",
+            "coefficient": 0.001,
+            "unit": "kWh",
+            "type": "numeric",
+            "visible": 1,
+            "matter": 0,
+            "mqtt_device_class": "energy",
+            "mqtt_icon": "solar-power-variant"
+          },
+          {
+            "name": "Puissance prevue (heure en cours)",
+            "cluster": "FF10",
+            "attribut": 2,
+            "json": "result.watts.{date} {hh+1}:00:00",
+            "default": 0,
+            "unit": "W",
+            "type": "numeric",
+            "visible": 1,
+            "matter": 0,
+            "mqtt_device_class": "power",
+            "mqtt_state_class": "measurement",
+            "mqtt_icon": "solar-power"
+          }
+        ],
+        "action": []
+      }
+    ]
+  },
+  "attribution": {
+    "name": "Forecast.Solar",
+    "url": "https://forecast.solar/"
+  }
+}
